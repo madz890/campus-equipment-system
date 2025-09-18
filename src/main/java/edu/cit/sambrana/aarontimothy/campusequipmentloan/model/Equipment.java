@@ -14,7 +14,7 @@ public class Equipment {
     private String name;
     private String type;
     private String serialNumber;
-    private boolean availability;
+    private boolean availability = true; // default to available
 
     // Getters and Setters
     public Long getId() { return id; }

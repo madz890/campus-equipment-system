@@ -1,11 +1,6 @@
 package edu.cit.sambrana.aarontimothy.campusequipmentloan.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.JoinColumn;
+import jakarta.persistence.*;
 import java.time.temporal.ChronoUnit;
 import java.time.LocalDate;
 
@@ -50,14 +45,16 @@ public class Loan {
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
 
+    // Overdue and Penalty
+    public boolean isOverdue() {
+        return returnDate == null && LocalDate.now().isAfter(dueDate);
+    }
+
     public long calculatePenalty() {
-        if (returnDate == null && LocalDate.now().isAfter(dueDate)) {
+        if (isOverdue()) {
             long daysLate = ChronoUnit.DAYS.between(dueDate, LocalDate.now());
-            return daysLate * 50; // ₱50/day
+            return daysLate * 50; // ₱50 per day
         }
         return 0;
     }
-
-
-
 }

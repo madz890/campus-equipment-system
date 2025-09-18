@@ -10,17 +10,20 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/loans")
 public class LoanController {
+
     private final LoanService loanService;
 
     public LoanController(LoanService loanService) {
         this.loanService = loanService;
     }
 
+    // GET all loans
     @GetMapping
     public List<Loan> getAllLoans() {
         return loanService.getAllLoans();
     }
 
+    // GET loan by ID
     @GetMapping("/{id}")
     public ResponseEntity<Loan> getLoanById(@PathVariable Long id) {
         return loanService.getLoanById(id)
@@ -28,6 +31,7 @@ public class LoanController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // CREATE new loan
     @PostMapping
     public ResponseEntity<?> createLoan(@RequestBody Loan loan) {
         try {
@@ -38,6 +42,18 @@ public class LoanController {
         }
     }
 
+    // RETURN loan
+    @PostMapping("/{id}/return")
+    public ResponseEntity<?> returnLoan(@PathVariable Long id) {
+        try {
+            Loan returnedLoan = loanService.returnLoan(id);
+            return ResponseEntity.ok(returnedLoan);
+        } catch (IllegalStateException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    // UPDATE loan
     @PutMapping("/{id}")
     public ResponseEntity<?> updateLoan(@PathVariable Long id, @RequestBody Loan loanDetails) {
         try {
@@ -48,6 +64,7 @@ public class LoanController {
         }
     }
 
+    // DELETE loan
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteLoan(@PathVariable Long id) {
         try {
