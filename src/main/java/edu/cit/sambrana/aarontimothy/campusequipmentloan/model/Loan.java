@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.JoinColumn;
+import java.time.temporal.ChronoUnit;
 import java.time.LocalDate;
 
 @Entity
@@ -48,4 +49,15 @@ public class Loan {
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
+    public long calculatePenalty() {
+        if (returnDate == null && LocalDate.now().isAfter(dueDate)) {
+            long daysLate = ChronoUnit.DAYS.between(dueDate, LocalDate.now());
+            return daysLate * 50; // ₱50/day
+        }
+        return 0;
+    }
+
+
+
 }
