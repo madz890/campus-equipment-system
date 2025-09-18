@@ -1,7 +1,7 @@
 package edu.cit.sambrana.aarontimothy.campusequipmentloan.controller;
 
 import edu.cit.sambrana.aarontimothy.campusequipmentloan.model.Student;
-import edu.cit.sambrana.aarontimothy.campusequipmentloan.repository.StudentRepository;
+import edu.cit.sambrana.aarontimothy.campusequipmentloan.service.StudentService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -9,19 +9,19 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/students")
 public class StudentController {
-    private final StudentRepository studentRepository;
+    private final StudentService studentService;
 
-    public StudentController(StudentRepository studentRepository) {
-        this.studentRepository = studentRepository;
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
     }
 
     @GetMapping
     public List<Student> getAllStudents() {
-        return studentRepository.findAll();
+        return studentService.getAllStudents();
     }
 
     @PostMapping
     public Student createStudent(@RequestBody Student student) {
-        return studentRepository.save(student);
+        return studentService.createStudent(student);
     }
 }

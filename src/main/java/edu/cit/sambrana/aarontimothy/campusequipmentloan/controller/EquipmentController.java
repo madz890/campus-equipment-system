@@ -1,7 +1,7 @@
 package edu.cit.sambrana.aarontimothy.campusequipmentloan.controller;
 
 import edu.cit.sambrana.aarontimothy.campusequipmentloan.model.Equipment;
-import edu.cit.sambrana.aarontimothy.campusequipmentloan.repository.EquipmentRepository;
+import edu.cit.sambrana.aarontimothy.campusequipmentloan.service.EquipmentService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -9,19 +9,19 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/equipment")
 public class EquipmentController {
-    private final EquipmentRepository equipmentRepository;
+    private final EquipmentService equipmentService;
 
-    public EquipmentController(EquipmentRepository equipmentRepository) {
-        this.equipmentRepository = equipmentRepository;
+    public EquipmentController(EquipmentService equipmentService) {
+        this.equipmentService = equipmentService;
     }
 
     @GetMapping
     public List<Equipment> getAllEquipment() {
-        return equipmentRepository.findAll();
+        return equipmentService.getAllEquipment();
     }
 
     @PostMapping
     public Equipment createEquipment(@RequestBody Equipment equipment) {
-        return equipmentRepository.save(equipment);
+        return equipmentService.createEquipment(equipment);
     }
 }
