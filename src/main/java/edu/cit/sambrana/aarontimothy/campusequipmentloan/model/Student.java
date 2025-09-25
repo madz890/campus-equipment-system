@@ -1,9 +1,6 @@
 package edu.cit.sambrana.aarontimothy.campusequipmentloan.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
+import jakarta.persistence.*;
 
 @Entity
 public class Student {
@@ -11,9 +8,17 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true, nullable = false)
     private String studentNo;
+
     private String name;
+
+    @Column(unique = true, nullable = false)
     private String email;
+
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "user_id", referencedColumnName = "id")
+    private User user; // linked login account
 
     // Getters and Setters
     public Long getId() { return id; }
@@ -27,4 +32,7 @@ public class Student {
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
+
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 }
