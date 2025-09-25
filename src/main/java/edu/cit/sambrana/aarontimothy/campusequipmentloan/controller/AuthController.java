@@ -1,6 +1,7 @@
 package edu.cit.sambrana.aarontimothy.campusequipmentloan.controller;
 
-import edu.cit.sambrana.aarontimothy.campusequipmentloan.model.User;
+import edu.cit.sambrana.aarontimothy.campusequipmentloan.dto.LoginRequest;
+import edu.cit.sambrana.aarontimothy.campusequipmentloan.dto.UserRegistrationRequest;
 import edu.cit.sambrana.aarontimothy.campusequipmentloan.model.Student;
 import edu.cit.sambrana.aarontimothy.campusequipmentloan.service.AuthService;
 import org.springframework.http.ResponseEntity;
@@ -11,35 +12,34 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
+
     private final AuthService authService;
 
     public AuthController(AuthService authService) {
         this.authService = authService;
     }
 
-    // ✅ Register a new user
+    // ✅ Register a new user + student
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody Student student) {
-        try {
-            Student savedStudent = authService.register(student);
-            return ResponseEntity.ok(savedStudent);
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+    public ResponseEntity<Student> register(@RequestBody UserRegistrationRequest request) {
+        Student savedStudent = authService.register(request);
+        return ResponseEntity.ok(savedStudent); // 👈 returns created student in body
     }
 
-
-    // ✅ Login with username + password
+    // ✅ Login (returns token)
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Map<String, String> loginData) {
-        String username = loginData.get("username");
-        String password = loginData.get("password");
-
-        boolean success = authService.login(username, password);
-        if (success) {
-            return ResponseEntity.ok(Map.of("message", "Login successful"));
+    public ResponseEntity<String> login(@RequestBody LoginRequest request) {
+        String token = authService.login(request.getUsername(), request.getPassword());
+        return ResponseEntity.ok(token);
+    }
+    // 🔹 Token validation endpoint (optional but useful)
+    @GetMapping("/validate")
+    public ResponseEntity<?> validateToken(@RequestParam String token) {
+        boolean valid = authService.validateToken(token);
+        if (valid) {
+            return ResponseEntity.ok(Map.of("valid", true));
         } else {
-            return ResponseEntity.status(401).body(Map.of("error", "Invalid username or password"));
+            return ResponseEntity.status(401).body(Map.of("valid", false));
         }
     }
 }

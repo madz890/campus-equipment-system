@@ -1,10 +1,12 @@
 package edu.cit.sambrana.aarontimothy.campusequipmentloan.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "users")
+@Table(name = "users") // ✅ avoid reserved keyword "user"
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -16,32 +18,72 @@ public class User {
     private String email;
 
     @Column(nullable = false)
-    private String password; // should be encoded
+    private String password;
 
-    private String role; // e.g. "STUDENT", "ADMIN"
+    private String role;
 
-    // Constructors
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonBackReference // prevent infinite JSON recursion
+    private Student student;
+
+    // ✅ Constructors
     public User() {}
-    public User(String username, String email, String password, String role) {
+
+    public User(Long id, String username, String email, String password, String role, Student student) {
+        this.id = id;
         this.username = username;
         this.email = email;
         this.password = password;
         this.role = role;
+        this.student = student;
     }
 
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    // ✅ Getters and Setters
+    public Long getId() {
+        return id;
+    }
 
-    public String getUsername() { return username; }
-    public void setUsername(String username) { this.username = username; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public String getUsername() {
+        return username;
+    }
 
-    public String getPassword() { return password; }
-    public void setPassword(String password) { this.password = password; }
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
-    public String getRole() { return role; }
-    public void setRole(String role) { this.role = role; }
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public Student getStudent() {
+        return student;
+    }
+
+    public void setStudent(Student student) {
+        this.student = student;
+    }
 }
